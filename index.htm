@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranjal Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /*to store colors*/
+    :root {
+      --deep-red: #780000;
+      --dark-green: #081c15;
+      --light: #f1faee;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--dark-green);
+      color: var(--light);
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--deep-red);
+      padding: 15px 30px;
+      position: sticky; 
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Logo */
+    .logo {
+      font-family: "Pacifico", cursive;
+      font-size: 2rem;
+      display: flex;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--light);
+    }
+    .logo span {
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.3s;
+    }
+    .logo:hover span {
+      transform: scale(1.3) rotate(10deg);
+      color: var(--deep-red);
+      text-shadow: 0 0 20px var(--light);
+    }
+    .logo span:nth-child(1) { transform: rotate(-15deg); }
+    .logo span:nth-child(2) { transform: rotate(-10deg); }
+    .logo span:nth-child(3) { transform: rotate(-5deg); }
+    .logo span:nth-child(4) { transform: rotate(0deg); }
+    .logo span:nth-child(5) { transform: rotate(5deg); }
+    .logo span:nth-child(6) { transform: rotate(10deg); }
+    .logo span:nth-child(7) { transform: rotate(15deg); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: var(--light);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: black;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(-45deg, var(--dark-green), var(--deep-red), var(--dark-green));
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      color: var(--light);
+      overflow: hidden;
+    }
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 0 0 20px var(--deep-red), 0 0 40px var(--light);
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px var(--light); }
+      to { text-shadow: 0 0 30px var(--deep-red), 0 0 50px var(--light); }
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      background: var(--deep-red);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--deep-red);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .hero button:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 30px var(--light);
+      background: var(--dark-green);
+      border: 2px solid var(--deep-red);
+    }
+
+    /* Floating shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: move 8s infinite ease-in-out alternate;
+    }
+    .shape1 { width: 180px; height: 180px; background: var(--deep-red); top: 10%; left: 15%; }
+    .shape2 { width: 220px; height: 220px; background: var(--light); bottom: 10%; right: 10%; }
+    .shape3 { width: 150px; height: 150px; background: var(--deep-red); top: 20%; right: 25%; }
+    @keyframes move {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-40px) scale(1.2); }
+    }
+
+    /* About Section */
+    .about {
+      padding: 60px 20px;
+      text-align: center;
+      background: var(--light);
+      color: var(--dark-green);
+    }
+    .about h2 {
+      font-size: 19.2px;
+      margin-bottom: 20px;
+    }
+    .about p {
+      font-size: 19.2px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* Projects */
+    .projects {
+      padding: 60px 20px;
+      text-align: center;
+      background: var(--dark-green);
+    }
+    .projects h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: var(--light);
+    }
+    .project-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+    .project {
+      background: var(--light);
+      color: var(--dark-green);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 280px;
+      transition: transform 0.4s, box-shadow 0.4s;
+      border: 2px solid transparent;
+    }
+    .project:hover {
+      transform: rotate(-2deg) scale(1.05);
+      border: 2px solid var(--deep-red);
+      box-shadow: 0 0 20px var(--deep-red);
+    }
+    .project img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* Reviews */
+    .reviews {
+      padding: 60px 20px;
+      background: var(--deep-red);
+      text-align: center;
+      color: white;
+    }
+    .review-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .review {
+      background: white;
+      color: var(--dark-green);
+      padding: 20px;
+      border-radius: 12px;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+    .review:hover { transform: rotate(2deg) scale(1.05); }
+
+    /* Accounts Section */
+    .accounts {
+      padding: 60px 20px;
+      text-align: center;
+      background: var(--dark-green);
+    }
+    .accounts h2 {
+      font-size: 40px;
+      margin-bottom: 30px;
+      color: var(--light);
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .social-links a {
+      padding: 12px 25px;
+      background: var(--deep-red);
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .social-links a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--light);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div class="logo">
+        <span>P</span><span>r</span><span>a</span><span>n</span><span>j</span><span>a</span><span>l</span>
+      </div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#accounts">Accounts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+    <h1>🔥 I'm Pranjal Gaikwad</h1>
+    <p>Creative CSE Student | Projects with Creativity 🚀</p>
+    <button>📂 WELCOME</button>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>👨‍🎓 About Me</h2>
+    <p>
+      I am a student of the Institute <strong>"Scaler School of Technology"</strong> and currently pursuing a <strong>BITS degree</strong>.  
+      Passionate about coding, creating playful projects, and building designs that stand out with a Grace 💥.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <h2>⚡ My Projects</h2>
+    <div class="project-cards">
+      <div class="project">
+        <img src="https://via.placeholder.com/300x200" alt="Project 1">
+        <h3>Portfolio Website</h3>
+        <p>A portfolio with glowing hero & interactive boom design.</p>
+      </div>
+      <div class="project">
+        <img src="https://via.placeholder.com/300x200" alt="Project 2">
+        <h3>Contact Form</h3>
+        <p>Basic and useful Contact form.</p>
+      </div>
+      <div class="project">
+        <img src="https://via.placeholderhihih.com/300x200" alt="Project 3">
+        <h3>Weekend Plan List</h3>
+        <p>Organize tasks with fun</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <h2>💬 Reviews</h2>
+    <div class="review-cards">
+      <div class="review"><p>“Do let me know how my work is !”</p></div>
+      <div class="review"><p>“Is the theme great ”</p></div>
+      <div class="review"><p>“Boom animations, super interactive.”</p></div>
+    </div>
+  </section>
+
+  <!-- Accounts -->
+  <section class="accounts" id="accounts">
+    <h2>🌐 My Accounts</h2>
+    <div class="social-links">
+      <a href="https://github.com/prangaik" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/pranjal-gaikwad-421096373/" target="_blank">LinkedIn</a>
+      <a href="https://instagram.com/pran_jal202517" target="_blank">Instagram</a>
+    </div>
+  </section>
+
+  <!-- Thank You Section -->
+<section class="thankyou" id="thankyou">
+  <h2>😊 Thank You for Visiting!</h2>
+  <p>Your support keeps me smiling and coding! 🚀</p>
+  <div class="smiley">😊</div>
+</section>
+
+<style>
+  .thankyou {
+    padding: 80px 20px;
+    text-align: center;
+    background: var(--deep-red);
+    color: white;
+    position: relative;
+  }
+  .thankyou h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+  }
+  .thankyou p {
+    font-size: 20.8px;
+    margin-bottom: 40px;
+  }
+  .smiley {
+    font-size: 80px;
+    animation: bounce 1.5s infinite;
+  }
+ 
+</style>
+
+</body>
+</html>
